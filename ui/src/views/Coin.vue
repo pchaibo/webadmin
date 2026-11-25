@@ -166,7 +166,8 @@ const submitting = ref(false)
 const items = ref<CoinItem[]>([])
 const total = ref(0)
 const currentPage = ref(1)
-const pageSize = Number(import.meta.env.VITE_PAGE_SIZE) || 10
+//const pageSize = Number(import.meta.env.VITE_PAGE_SIZE) || 20
+const pageSize =  20
 const selectedIds = ref<number[]>([])
 
 const searchSymbol = ref('')
