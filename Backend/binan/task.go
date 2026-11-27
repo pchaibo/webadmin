@@ -138,6 +138,7 @@ func Userinfo(u *userHeyue) {
 			//高频交易
 			if hey.Hightrading == 1 && hey.Status == 1 {
 				Hightrading(user, hey, resdata)
+				Updateuser()
 				//continue
 			}
 
