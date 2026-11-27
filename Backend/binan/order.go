@@ -298,6 +298,95 @@ func Roundto(num float64, precision int) float64 {
 	return math.Ceil(num*factor) / factor //向上取
 }
 
+// 止损平仓
+func Stoploss(user *model.User, heyue *model.Heyue, resdata PositionRisk) (rest int) {
+	rest = 0
+	var quantity float64
+	quantity = resdata.PositionAmt
+	quantity_num := DecimalPlaces(quantity)
+
+	if heyue.Side == 1 {
+
+		if quantity <= 0 {
+			Logs.Println("数量小于:", quantity, quantity_num)
+			return
+		}
+
+		response, err := placeOrder(resdata.Symbol, "SELL", "LONG", user.Bnaccess, user.Bnasecret, quantity)
+		if err != nil {
+			Logs.Println("Closeposition Error  order: ", err.Error())
+			return
+		}
+		Logs.Println("止损 LONG: ", response)
+		//更新数据
+		orderId := gjson.Get(response, "orderId").Int()
+		if orderId > 0 {
+			rest = 1
+
+			model.Db.Model(&model.Heyue{}).Where("id = ?", heyue.Id).UpdateColumn("is_num", 0).UpdateColumn("newprice", 0).UpdateColumn("status", 2)
+
+			var order model.Heyueorder
+			order.Ordertype = 2
+			order.Quantity = quantity
+			price := math.Round(resdata.MarkPrice*10000) / 10000
+			order.Price = price
+			order.Total = price * quantity
+			order.Side = heyue.Side
+			order.Orderid = orderId
+			order.UserId = uint(user.Id)
+			order.Username = user.Username
+			order.Symbol = heyue.Symbol
+			order.Log = response
+			Usdt := resdata.UnRealizedProfit * float64(heyue.Closepositionrate) * 0.01
+			order.Usdt = Roundto(Usdt, 2)
+			order.Status = 1
+			order.Num = 1
+			order.AddTime = time.Now().Unix()
+			model.Db.Create(&order)
+		}
+
+		return
+	} else if heyue.Side == 2 {
+
+		if quantity <= 0 {
+			Logs.Println("数量小于:", quantity, quantity_num)
+			return
+		}
+		response_short, err := placeOrder(resdata.Symbol, "BUY", "SHORT", user.Bnaccess, user.Bnasecret, quantity)
+		if err != nil {
+			Logs.Printf("Error placing buy order: %v", err)
+			return
+		}
+		Logs.Println("止损 SHORT：", response_short)
+		orderId := gjson.Get(response_short, "orderId").Int()
+		if orderId > 0 {
+			rest = 1
+			model.Db.Model(&model.Heyue{}).Where("id = ?", heyue.Id).UpdateColumn("is_num", 0).UpdateColumn("newprice", 0).UpdateColumn("status", 2)
+			var order model.Heyueorder
+			order.Ordertype = 2
+			order.Quantity = quantity
+			price := math.Round(resdata.MarkPrice*10000) / 10000
+			order.Price = price
+			order.Total = price * quantity
+			order.Side = heyue.Side
+			order.Orderid = orderId
+			order.UserId = uint(user.Id)
+			order.Username = user.Username
+			order.Symbol = heyue.Symbol
+			order.Status = 1
+			order.Num = 1
+			order.Log = response_short
+			Usdt := resdata.UnRealizedProfit * float64(heyue.Closepositionrate) * 0.01
+			order.Usdt = Roundto(Usdt, 2)
+			order.AddTime = time.Now().Unix()
+			model.Db.Create(&order)
+
+		}
+		return
+	}
+	return
+}
+
 // 平仓
 func Closeposition(user *model.User, heyue *model.Heyue, resdata PositionRisk) (rest int) {
 	rest = 0
