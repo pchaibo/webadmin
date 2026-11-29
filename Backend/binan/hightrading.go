@@ -2,7 +2,6 @@ package binan
 
 import (
 	"encoding/json"
-	"fmt"
 	"log"
 	"strings"
 	"webadmin/config"
@@ -21,16 +20,16 @@ func Hightopen(user *model.User, heyue *model.Heyue) {
 	}
 
 	//做多
-	fmt.Println("reddataprice:", reddata)
+	//Logs.Println("reddataprice:", reddata)
 	if heyue.Side == 1 && symbol.C < heyue.Highopenprice {
-		fmt.Println("做多Symbol:", reddata)
-		fmt.Println("heyue:", heyue.Highopenprice)
-		//Checkadd(user, hey, 1)
+		Logs.Println("做多Symbol:", reddata)
+		Logs.Println("heyue:", heyue.Highopenprice)
+		Checkadd(user, hey, 1)
 		//做空
 	} else if heyue.Side == 2 && symbol.C > heyue.Highopenprice {
-		fmt.Println("做空Symbol:", reddata)
-		fmt.Println("heyue:", heyue.Highopenprice)
-		//Checkadd(user, hey, 1)
+		Logs.Println("做空Symbol:", reddata)
+		Logs.Println("heyue:", heyue.Highopenprice)
+		Checkadd(user, hey, 1)
 	}
 }
 
