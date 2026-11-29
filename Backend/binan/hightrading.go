@@ -24,12 +24,12 @@ func Hightopen(user *model.User, heyue *model.Heyue) {
 	if heyue.Side == 1 && symbol.C < heyue.Highopenprice {
 		Logs.Println("做多Symbol:", reddata)
 		Logs.Println("heyue:", heyue.Highopenprice)
-		Checkadd(user, hey, 1)
+		Checkadd(user, heyue, 1)
 		//做空
 	} else if heyue.Side == 2 && symbol.C > heyue.Highopenprice {
 		Logs.Println("做空Symbol:", reddata)
 		Logs.Println("heyue:", heyue.Highopenprice)
-		Checkadd(user, hey, 1)
+		Checkadd(user, heyue, 1)
 	}
 }
 
