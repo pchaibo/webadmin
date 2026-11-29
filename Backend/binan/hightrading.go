@@ -1,12 +1,40 @@
 package binan
 
 import (
+	"encoding/json"
+	"fmt"
+	"log"
 	"strings"
 	"webadmin/config"
 	"webadmin/model"
 )
 
-// 高频交易 开仓平仓
+// 开仓
+func Hightopen(user *model.User, heyue *model.Heyue) {
+	reddata, err := Redisclinet.HGet(Ctx, "coinprice", heyue.Symbol).Result()
+	var symbol Symbol
+
+	err = json.Unmarshal([]byte(reddata), &symbol)
+	if err != nil {
+		log.Println("JSON解析失败:", err)
+		return
+	}
+
+	//做多
+	fmt.Println("reddataprice:", reddata)
+	if heyue.Side == 1 && symbol.C < heyue.Highopenprice {
+		fmt.Println("做多Symbol:", reddata)
+		fmt.Println("heyue:", heyue.Highopenprice)
+		//Checkadd(user, hey, 1)
+		//做空
+	} else if heyue.Side == 2 && symbol.C > heyue.Highopenprice {
+		fmt.Println("做空Symbol:", reddata)
+		fmt.Println("heyue:", heyue.Highopenprice)
+		//Checkadd(user, hey, 1)
+	}
+}
+
+// 高频交易 平仓
 func Hightrading(user *model.User, heyue *model.Heyue, resdata []PositionRisk) (res int) {
 	var positionSide string
 	if heyue.Side == 1 {

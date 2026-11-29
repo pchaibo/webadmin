@@ -137,8 +137,13 @@ func Userinfo(u *userHeyue) {
 		if len(resdata) > 0 {
 			//高频交易
 			if hey.Hightrading == 1 && hey.Status == 1 {
-				Hightrading(user, hey, resdata)
-				Updateuser()
+				reshi := Hightrading(user, hey, resdata)
+				if reshi == 1 {
+					Updateuser() //更新用户数据
+				} else {
+					Hightopen(user, hey)
+					Updateuser()
+				}
 				//continue
 			}
 
@@ -163,6 +168,11 @@ func Userinfo(u *userHeyue) {
 			}
 
 		} else {
+			//高频开仓
+			if hey.Hightrading == 1 && hey.Status == 1 {
+				Hightopen(user, hey)
+				continue
+			}
 			//自动开仓
 			if hey.Autoadd != 1 {
 				continue
