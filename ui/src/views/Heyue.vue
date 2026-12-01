@@ -85,8 +85,8 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column prop="highopenprice" label="高频开仓价" width="110" />
-      <el-table-column prop="highstoplossprice" label="高频止损价" width="110" />
+      <el-table-column prop="highopenprice" label="开仓价" width="100" />
+      <el-table-column prop="highstoplossprice" label="止损价" width="100" />
       <el-table-column prop="resset" label="重置" width="70">
         <template #default="{ row }">
           <span :style="{ color: row.resset === 1 ? '#e6a23c' : '#909399' }">

@@ -164,6 +164,14 @@ function formatTime(ts: number): string {
             <span class="grid-label">自动开仓</span>
             <span class="grid-value" :class="{ 'auto-on': item.autoadd === 1 }">{{ item.autoadd === 1 ? '开启' : '关闭' }}</span>
           </div>
+          <div class="grid-item">
+            <span class="grid-label">开仓价</span>
+            <span class="grid-value">{{ item.highopenprice }}</span>
+          </div>
+          <div class="grid-item">
+            <span class="grid-label">止损价</span>
+            <span class="grid-value">{{ item.highstoplossprice }}</span>
+          </div>
 
         </div>
         <div class="heyue-time">
