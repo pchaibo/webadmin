@@ -63,7 +63,7 @@
       </el-table-column>
       <el-table-column prop="newprice" label="最新价" width="100" />
       <el-table-column prop="num" label="次数" width="60" />
-      <el-table-column prop="leverage" label="杠杆倍数" width="90" />
+      <el-table-column prop="leverage" label="杠杆" width="60" />
       
       <el-table-column prop="sellprice" label="收益%" width="80">
         <template #default="{ row }">
@@ -76,17 +76,17 @@
       <el-table-column prop="repeatprice" label="补仓U" width="70" />
       <el-table-column prop="rangepercent" label="网格%" width="70" />
       <el-table-column prop="rangeclosingpct" label="网平仓" width="70" />
-      <el-table-column prop="topprice" label="预估价格" width="100" />
-      <el-table-column prop="reductionratio" label="减仓比例%" width="100" />
-      <el-table-column prop="hightrading" label="高频交易" width="90">
+      <el-table-column prop="hightrading" label="高频" width="60">
         <template #default="{ row }">
           <span :style="{ color: row.hightrading === 1 ? '#67c23a' : '#909399' }">
             {{ row.hightrading === 1 ? '开启' : '关闭' }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column prop="highopenprice" label="开仓价" width="100" />
-      <el-table-column prop="highstoplossprice" label="止损价" width="100" />
+      <el-table-column prop="highopenprice" label="开仓价" width="60" />
+      <el-table-column prop="highstoplossprice" label="止损价" width="60" />
+      <el-table-column prop="topprice" label="预估价格" width="100" />
+      <el-table-column prop="reductionratio" label="减仓比例%" width="100" />
       <el-table-column prop="resset" label="重置" width="70">
         <template #default="{ row }">
           <span :style="{ color: row.resset === 1 ? '#e6a23c' : '#909399' }">

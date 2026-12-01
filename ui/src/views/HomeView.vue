@@ -3,6 +3,19 @@
     <!-- Header -->
     <header class="header">
       <div class="header-left">
+        <el-tooltip :content="sidebarVisible ? '隐藏侧栏' : '显示侧栏'" placement="bottom">
+          <el-button
+            text
+            class="sidebar-toggle"
+            :aria-label="sidebarVisible ? '隐藏侧栏' : '显示侧栏'"
+            @click="sidebarVisible = !sidebarVisible"
+          >
+            <el-icon :size="20">
+              <Fold v-if="sidebarVisible" />
+              <Expand v-else />
+            </el-icon>
+          </el-button>
+        </el-tooltip>
         <span class="header-logo">后台管理系统</span>
       </div>
       <div class="header-right">
@@ -13,7 +26,12 @@
 
     <div class="body">
     <!-- Sidebar -->
-    <aside class="sidebar">
+    <aside
+      class="sidebar"
+      :class="{ collapsed: !sidebarVisible }"
+      :aria-hidden="!sidebarVisible"
+      :inert="!sidebarVisible"
+    >
       <el-menu
         :default-active="route.path"
         router
@@ -76,12 +94,14 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { Expand, Fold } from '@element-plus/icons-vue'
 import { useRoute, useRouter } from 'vue-router'
 import { checkTaskPrices } from '@/api/api'
 
 const route = useRoute()
 const router = useRouter()
+const sidebarVisible = ref(true)
 const username = localStorage.getItem('admin_username') || 'Admin'
 const year = new Date().getFullYear()
 const triggeredTaskIds = new Set<number>()
@@ -231,11 +251,21 @@ onBeforeUnmount(() => {
 .header-left {
   display: flex;
   align-items: center;
+  gap: 12px;
 }
 
 .header-logo {
   font-size: 18px;
   font-weight: 600;
+}
+
+.sidebar-toggle {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sidebar-toggle:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .header-right {
@@ -259,6 +289,12 @@ onBeforeUnmount(() => {
   width: 220px;
   background: #001529;
   flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+.sidebar.collapsed {
+  width: 0;
 }
 
 .menu {
@@ -268,6 +304,7 @@ onBeforeUnmount(() => {
 
 .main {
   flex: 1;
+  min-width: 0;
   padding: 20px;
   overflow-y: auto;
   background: #f5f5f5;
