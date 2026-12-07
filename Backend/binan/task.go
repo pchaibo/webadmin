@@ -68,7 +68,12 @@ func Updtecoinpric() {
 	}
 }
 func init() {
-	ProxyEnabled = config.Get("Proxyurl") != ""
+	//ProxyEnabled = config.Get("Proxyurl") != ""
+	if config.Get("ProxyEnabled") == "true" && len(config.Get("Proxyurl")) > 10 {
+		ProxyEnabled = true
+	} else {
+		ProxyEnabled = false
+	}
 }
 func Task() {
 	//Updateuser()
