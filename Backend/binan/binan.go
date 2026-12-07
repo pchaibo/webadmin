@@ -60,7 +60,12 @@ func BinanPrice() {
 	fmt.Println("coinlist:", coinlist)
 
 	Coinname = coinlist
-	ProxyEnabled = config.Get("ProxyEnabled") != ""
+	//ProxyEnabled = config.Get("ProxyEnabled") != ""
+	if len(config.Get("Proxyurl")) > 10 {
+		ProxyEnabled = true
+	} else {
+		ProxyEnabled = false
+	}
 	go apisocket()
 	for {
 		<-ch                        //通道取数据
