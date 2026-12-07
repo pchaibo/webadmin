@@ -92,10 +92,11 @@ func apisocket() {
 	//wss := "wss://stream.binance.com:9443/stream?streams="
 	wssurl := "wss://fstream.binance.com/market/stream?streams=" + Coinname
 	//wssurl := "wss://fstream.binance.com/market/stream?streams=bnbusdt@miniTicker/btcusdt@miniTicker"
+	//wss://fstream.binance.com/market/stream?streams=bnbusdt@aggTrade/btcusdt@markPrice
 	connect, _, err := dialer.Dial(wssurl, nil)
 	if err != nil {
 		ch <- 10
-		fmt.Print("connecterro")
+		fmt.Print("connecterro:", wssurl)
 		//log.Println(err)
 		return
 	}
