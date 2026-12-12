@@ -15,10 +15,7 @@ import (
 	"github.com/tidwall/gjson"
 )
 
-const (
-	BaseURL = "https://fapi.binance.com"
-)
-
+var BaseURL = "https://fapi.binance.com"
 var Look sync.Mutex
 var wg sync.WaitGroup
 var Logs = log.Default()
@@ -68,7 +65,9 @@ func Updtecoinpric() {
 	}
 }
 func init() {
-	//ProxyEnabled = config.Get("Proxyurl") != ""
+	if config.Get("BaseURL") != "" {
+		BaseURL = config.Get("BaseURL")
+	}
 	if len(config.Get("Proxyurl")) > 10 {
 		ProxyEnabled = true
 	} else {
@@ -339,7 +338,6 @@ func Checkheyun(user *model.User, heyue *model.Heyue, resdata []PositionRisk) (r
 			if Debug == "true" {
 				Logs.Println("收益平仓: ", heyue.Id, v.UnRealizedProfit, v.InitialMargin, income)
 			}
-			//Logs.Println("收益平仓: ", v, heyue.Id, v.UnRealizedProfit, v.InitialMargin, income)
 			//收益平仓多
 			if v.UnRealizedProfit > 0 && v.UnRealizedProfit > income && heyue.Side == 1 && heyue.Newprice < v.MarkPrice && heyue.Closeposition == 1 {
 				Logs.Println("收益平仓多: ", v, heyue.Id, v.UnRealizedProfit, v.InitialMargin, income)
