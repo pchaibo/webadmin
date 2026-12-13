@@ -88,7 +88,7 @@ func getcoinpric(heyue *model.Heyue) (model.Coin, error) {
 	return coinup, err
 }
 
-// 加仓
+// 开仓 加仓
 func Addpositon(user *model.User, heyue *model.Heyue) {
 	//自动开仓
 	// if heyue.Autoadd != 1 {
@@ -125,6 +125,12 @@ func Addpositon(user *model.User, heyue *model.Heyue) {
 			total = heyue.Oneprice
 
 		} else {
+			num = heyue.Oneprice / Coin.Close
+			total = heyue.Oneprice
+		}
+
+		//高频开仓
+		if heyue.Hightrading == 1 {
 			num = heyue.Oneprice / Coin.Close
 			total = heyue.Oneprice
 		}

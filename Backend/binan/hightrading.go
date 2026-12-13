@@ -8,7 +8,7 @@ import (
 	"webadmin/model"
 )
 
-// 开仓
+// 高频开仓
 func Hightopen(user *model.User, heyue *model.Heyue) {
 	reddata, err := Redisclinet.HGet(Ctx, "coinprice", heyue.Symbol).Result()
 	var symbol Symbol
