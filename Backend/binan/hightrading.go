@@ -62,8 +62,8 @@ func Hightrading(user *model.User, heyue *model.Heyue, resdata []PositionRisk) (
 
 			}
 
-			//收益平仓空
-			if heyue.Side == 2 && v.MarkPrice > heyue.Highstoplossprice {
+			//扯损平仓空
+			if heyue.Hightrading == 1 && heyue.Side == 2 && v.MarkPrice > heyue.Highstoplossprice {
 				Logs.Println("扯损平仓空: ", v, heyue.Id, v.UnRealizedProfit, v.InitialMargin)
 				Stoploss(user, heyue, v)
 				return

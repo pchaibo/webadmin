@@ -450,6 +450,7 @@ func Closeposition(user *model.User, heyue *model.Heyue, resdata PositionRisk) (
 
 		return
 	} else if heyue.Side == 2 {
+		quantity = math.Abs(quantity) //过滤付数
 		if heyue.Closepositionrate < 100 {
 			PositionAmt := quantity * float64(heyue.Closepositionrate) * 0.01
 			quantity = Roundto(PositionAmt, quantity_num)
