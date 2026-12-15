@@ -404,7 +404,10 @@ func Closeposition(user *model.User, heyue *model.Heyue, resdata PositionRisk) (
 		//按比例平仓
 		if heyue.Closepositionrate < 100 {
 			PositionAmt := quantity * float64(heyue.Closepositionrate) * 0.01
-			quantity = Roundto(PositionAmt, quantity_num)
+			if PositionAmt < quantity {
+				quantity = Roundto(PositionAmt, quantity_num)
+			}
+
 		}
 		if quantity <= 0 {
 			Logs.Println("数量小于:", quantity, quantity_num)
@@ -453,7 +456,10 @@ func Closeposition(user *model.User, heyue *model.Heyue, resdata PositionRisk) (
 		quantity = math.Abs(quantity) //过滤付数
 		if heyue.Closepositionrate < 100 {
 			PositionAmt := quantity * float64(heyue.Closepositionrate) * 0.01
-			quantity = Roundto(PositionAmt, quantity_num)
+			if PositionAmt < quantity {
+				quantity = Roundto(PositionAmt, quantity_num)
+			}
+
 		}
 		if quantity <= 0 {
 			Logs.Println("数量小于:", quantity, quantity_num)
