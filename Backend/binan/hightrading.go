@@ -18,6 +18,9 @@ func Hightopen(user *model.User, heyue *model.Heyue) {
 		log.Println("JSON解析失败:", err)
 		return
 	}
+	if heyue.Is_num > 0 {
+		return
+	}
 
 	//做多
 	//Logs.Println("reddataprice:", reddata)
