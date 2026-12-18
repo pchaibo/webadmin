@@ -4,3 +4,6 @@ git pull
 
 git fetch origin
 git reset --hard origin/main
+
+## golang build 
+go build .

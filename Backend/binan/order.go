@@ -309,6 +309,7 @@ func Stoploss(user *model.User, heyue *model.Heyue, resdata PositionRisk) (rest 
 	rest = 0
 	var quantity float64
 	quantity = resdata.PositionAmt
+	quantity = math.Abs(quantity) //过滤付数
 	quantity_num := DecimalPlaces(quantity)
 
 	if heyue.Side == 1 {
@@ -398,6 +399,7 @@ func Closeposition(user *model.User, heyue *model.Heyue, resdata PositionRisk) (
 	rest = 0
 	var quantity float64
 	quantity = resdata.PositionAmt
+	quantity = math.Abs(quantity) //过滤付数
 	quantity_num := DecimalPlaces(quantity)
 
 	if heyue.Side == 1 {
