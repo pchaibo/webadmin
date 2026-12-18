@@ -18,7 +18,7 @@ func Hightopen(user *model.User, heyue *model.Heyue) {
 		log.Println("JSON解析失败:", err)
 		return
 	}
-	if heyue.Is_num < 0 {
+	if heyue.Is_num >= 1 {
 		return
 	}
 
