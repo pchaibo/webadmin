@@ -54,14 +54,14 @@
           </span>
         </template>
       </el-table-column>
-       <el-table-column prop="autoadd" label="自动开仓" width="70">
+       <el-table-column prop="autoadd" label="开仓" width="70">
         <template #default="{ row }">
           <span :style="{ color: row.autoadd === 1 ? '#67c23a' : '#909399' }">
             {{ row.autoadd === 1 ? '开启' : '关闭' }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column prop="newprice" label="最新价" width="100" />
+      <el-table-column prop="newprice" label="最新价" width="120" />
       <el-table-column prop="num" label="次数" width="60" />
       <el-table-column prop="leverage" label="杠杆" width="60" />
       

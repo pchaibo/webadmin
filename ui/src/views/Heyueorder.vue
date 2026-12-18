@@ -83,7 +83,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column prop="price" label="价格" width="100">
+      <el-table-column prop="price" label="价格" width="120">
         <template #default="{ row }">
           {{ row.price.toFixed(4) }}
         </template>

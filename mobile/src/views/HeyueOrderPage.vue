@@ -98,8 +98,8 @@ function goPage(p: number) {
        </select> 
        <select v-model="searchSide" class="search-select" @change="handleSearch">
          <option :value="undefined">所有方向</option>
-         <option :value="1">开多</option>
-         <option :value="2">开空</option>
+         <option :value="1">多单</option>
+         <option :value="2">空单</option>
        </select> 
        <button class="btn btn-search" @click="handleSearch">搜索</button>
      </div>
@@ -114,7 +114,7 @@ function goPage(p: number) {
              {{ item.ordertype === 1 ? '开仓' : '平仓' }}
            </span>
            <span class="order-side" :class="item.side === 1 ? 'side-long' : 'side-short'">
-             {{ item.side === 1 ? '开多' : '开空' }}
+             {{ item.side === 1 ? '多单' : '空单' }}
            </span>
            <span class="order-num">第{{ item.num }}次</span>
          </div>
