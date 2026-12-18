@@ -315,7 +315,7 @@ func Stoploss(user *model.User, heyue *model.Heyue, resdata PositionRisk) (rest 
 	if heyue.Side == 1 {
 
 		if quantity <= 0 {
-			Logs.Println("数量小于:", quantity, quantity_num)
+			Logs.Println("数量小于0:", quantity, quantity_num)
 			return
 		}
 
